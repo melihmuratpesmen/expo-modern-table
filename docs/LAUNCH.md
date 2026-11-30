@@ -14,6 +14,7 @@ is accurate as of v0.5.2 (example app on Expo SDK 58 / React Native 0.88) — ke
 | Comparison | https://melihmuratpesmen.github.io/expo-modern-table/comparison/ |
 | GitHub | https://github.com/melihmuratpesmen/expo-modern-table |
 | npm | https://www.npmjs.com/package/expo-modern-table |
+| Feedback issue (pinned) | https://github.com/melihmuratpesmen/expo-modern-table/issues/21 |
 | Social image (1280×640) | `docs/brand/social-preview.png` |
 | Hero image | `docs/media/hero.png` |
 | Demo clips (GIF + MP4) | `docs/media/demo-orders.*`, `demo-team.*`, `demo-markets.*` |
@@ -84,6 +85,8 @@ selection and a totals row — on the device, or through your API with one flag.
 > https://github.com/melihmuratpesmen/expo-modern-table
 >
 > It's 0.x and I'd love feedback — especially on the API and on what's missing for your use case.
+> Comments here are great, or in the pinned feedback issue:
+> https://github.com/melihmuratpesmen/expo-modern-table/issues/21
 > If it's not a fit, the docs have an honest comparison with Paper's DataTable and TanStack Table.
 
 *(Attach `demo-orders.gif`. Reply to comments for the first couple of hours.)*
@@ -398,7 +401,8 @@ https://melihmuratpesmen.github.io/expo-modern-table/demo/
 > 👋 I open-sourced **expo-modern-table** — a full data table for Expo / RN (pinned columns,
 > filters, server-side paging, selection, inline edit, dark mode) built on FlashList. Runs in
 > Expo Go and on the web. Live demo: https://melihmuratpesmen.github.io/expo-modern-table/demo/
-> — feedback very welcome!
+> — feedback very welcome, here or in
+> https://github.com/melihmuratpesmen/expo-modern-table/issues/21
 
 **Show HN title:** Show HN: expo-modern-table – a complete data table for React Native and Expo
 
@@ -422,4 +426,4 @@ https://melihmuratpesmen.github.io/expo-modern-table/demo/
 - [x] GitHub Pages is live and the demo loads on a phone (checked in iOS Safari, 2026-11-30)
 - [x] Social preview uploaded (Settings → General → Social preview)
 - [x] Repository description, website and topics set
-- [ ] Pinned issue or discussion for feedback (Discussions are off — enable them or pin an issue)
+- [x] Pinned issue for feedback ([#21](https://github.com/melihmuratpesmen/expo-modern-table/issues/21); Discussions stay off for now)
