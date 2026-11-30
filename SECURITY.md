@@ -7,10 +7,9 @@ don't get backports.
 
 ## Reporting a vulnerability
 
-Please **don't open a public issue** for security problems. Report them privately through GitHub
-instead: open the repository's [Security tab](https://github.com/melihmuratpesmen/expo-modern-table/security)
-and choose **Report a vulnerability**.
+Please **don't open a public issue** for security problems. Email them to
+[melih.pesmen@myexamy.com](mailto:melih.pesmen@myexamy.com) instead.
 
 Include the affected version, what an attacker could do and, if you can, a minimal way to
-reproduce it. You'll get a reply in the private advisory, and the fix and credit will be
-published there once a patched version is on npm.
+reproduce it. You'll get a reply by email. Once a patched version is on npm, the fix is noted in
+the [changelog](./CHANGELOG.md), with credit to you if you'd like.
