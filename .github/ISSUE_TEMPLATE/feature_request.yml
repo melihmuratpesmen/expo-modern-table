@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest a new prop, behaviour or improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What are you trying to do?
+      description: Describe the use case in your app, not only the solution you have in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like it to look like?
+      description: A prop, a hook option, a sketch of the API or a screenshot from another app.
+  - type: textarea
+    id: workarounds
+    attributes:
+      label: Workarounds you tried

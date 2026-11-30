@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and general feedback
+    url: https://github.com/melihmuratpesmen/expo-modern-table/issues/21
+    about: Ideas, questions and "what's missing for my use case" go in the pinned feedback issue.
+  - name: Documentation and live demo
+    url: https://melihmuratpesmen.github.io/expo-modern-table/
+    about: Guides, API reference and the live web demo.
+  - name: Report a security vulnerability
+    url: https://github.com/melihmuratpesmen/expo-modern-table/security/advisories/new
+    about: Please report security issues privately, not in a public issue.
