@@ -1,0 +1,60 @@
+name: Bug report
+description: Something in expo-modern-table doesn't work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! A minimal code snippet makes a bug much faster to fix.
+        Questions and ideas are welcome in the [feedback issue](https://github.com/melihmuratpesmen/expo-modern-table/issues/21).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Code or steps to reproduce
+      description: The columns, data and props you pass are usually enough.
+      render: tsx
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: expo-modern-table version
+      placeholder: 0.5.2
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      multiple: true
+      options:
+        - iOS
+        - Android
+        - Web
+    validations:
+      required: true
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Where does the app run?
+      options:
+        - Expo Go
+        - Expo development build
+        - Bare React Native
+        - Web
+  - type: input
+    id: environment
+    attributes:
+      label: Expo SDK, React Native and FlashList versions
+      placeholder: Expo SDK 58, React Native 0.88, @shopify/flash-list 2.3
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs, screenshots or recordings
