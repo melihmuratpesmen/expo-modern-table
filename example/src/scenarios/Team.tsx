@@ -97,7 +97,7 @@ function buildColumns(t: Strings, compact: boolean): Column<Member>[] {
     {
       key: 'name',
       title: t.team.name,
-      width: compact ? 150 : 230,
+      width: compact ? 180 : 230,
       minWidth: compact ? 120 : 170,
       isSticky: true,
       renderCell: member => <NameCell member={member} compact={compact} />,
@@ -233,7 +233,7 @@ export function TeamScenario({ mode, compact, showToast, screenOrientation }: Sc
         columns={columns}
         {...table.getTableProps()}
         theme={mode}
-        translations={{ ...t.table, searchPlaceholder: t.team.search }}
+        translations={{ ...t.table, searchPlaceholder: compact ? t.team.searchShort : t.team.search }}
         rowGroupKey="department"
         enableRowReorder
         enableColumnReorder
@@ -264,8 +264,11 @@ export function TeamScenario({ mode, compact, showToast, screenOrientation }: Sc
 
 const styles = StyleSheet.create({
   tableWrap: { flex: 1 },
-  name: { flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 },
-  shrink: { flexShrink: 1 },
+  // maxWidth + minWidth: 0 let long names end in "…" on the web instead of spilling past the
+  // sticky column (the cell lays content out with alignItems: 'flex-start', so the row would
+  // otherwise size itself to the full name).
+  name: { flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1, minWidth: 0, maxWidth: '100%' },
+  shrink: { flexShrink: 1, minWidth: 0 },
   primaryText: { fontSize: 14 },
   secondaryText: { fontSize: 12, marginTop: 1 },
   strong: { fontWeight: '600' },
