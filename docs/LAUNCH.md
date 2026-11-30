@@ -40,7 +40,7 @@ selection and a totals row — on the device, or through your API with one flag.
 - Sticky columns, drag to resize / reorder columns and rows, expandable rows, summary row
 - Server-side mode: `table.state` is a ready query key for TanStack Query / Supabase
 - Light & dark themes, every string translatable (English + Turkish included), accessibility labels
-- TypeScript-first, MIT, 169 tests, used in production at MyExamy
+- TypeScript-first, MIT, 169 tests; grew out of the table we use in production at MyExamy
 - Live demo: 25,000 orders over a mock API, a team directory, a live market table
 
 **Mesaj (TR)**
@@ -193,8 +193,8 @@ https://melihmuratpesmen.github.io/expo-modern-table/demo/
 > ✅ Light / dark themes, translations, accessibility labels
 > ✅ iOS, Android and web — and it runs in Expo Go
 >
-> It's MIT licensed and used in production at MyExamy. The live demo runs the real component in
-> your browser: https://melihmuratpesmen.github.io/expo-modern-table/demo/
+> It's MIT licensed and grew out of the table we use in production at MyExamy. The live demo runs
+> the real component in your browser: https://melihmuratpesmen.github.io/expo-modern-table/demo/
 >
 > Feedback and stars are very welcome 🙏
 > https://github.com/melihmuratpesmen/expo-modern-table
@@ -219,8 +219,8 @@ https://melihmuratpesmen.github.io/expo-modern-table/demo/
 > ✅ Açık / koyu tema, çeviriler (Türkçe hazır), erişilebilirlik
 > ✅ iOS, Android ve web — Expo Go'da da çalışır
 >
-> MIT lisanslı ve MyExamy'de üretimde kullanılıyor. Canlı demo gerçek bileşeni tarayıcınızda
-> çalıştırıyor: https://melihmuratpesmen.github.io/expo-modern-table/demo/
+> MIT lisanslı ve MyExamy'de üretimde kullandığımız tablodan doğdu. Canlı demo gerçek bileşeni
+> tarayıcınızda çalıştırıyor: https://melihmuratpesmen.github.io/expo-modern-table/demo/
 >
 > Geri bildirimlerinizi ve GitHub yıldızlarınızı bekliyorum 🙏
 > https://github.com/melihmuratpesmen/expo-modern-table
@@ -419,7 +419,7 @@ https://melihmuratpesmen.github.io/expo-modern-table/demo/
 ## Checklist before posting
 
 - [x] Latest version published to npm (0.5.2, README with the new visuals)
-- [ ] GitHub Pages is live and the demo loads on a phone (live on desktop; check on a phone)
+- [x] GitHub Pages is live and the demo loads on a phone (checked in iOS Safari, 2026-11-30)
 - [x] Social preview uploaded (Settings → General → Social preview)
 - [x] Repository description, website and topics set
 - [ ] Pinned issue or discussion for feedback (Discussions are off — enable them or pin an issue)
