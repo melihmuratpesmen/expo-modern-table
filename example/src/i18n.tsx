@@ -65,6 +65,7 @@ const en = {
   },
   team: {
     search: 'Search people, roles, cities…',
+    searchShort: 'Search people…',
     name: 'Name',
     role: 'Role',
     department: 'Department',
@@ -182,6 +183,7 @@ const tr: Strings = {
   },
   team: {
     search: 'Kişi, rol, şehir ara…',
+    searchShort: 'Kişi ara…',
     name: 'Ad',
     role: 'Rol',
     department: 'Departman',

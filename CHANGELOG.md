@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Web: the toolbar search field can now shrink on narrow screens, so a long `searchPlaceholder`
+  no longer pushes the search icon out or spills over the action buttons.
+
 ## 0.5.2
 
 ### Fixed

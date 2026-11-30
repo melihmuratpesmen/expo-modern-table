@@ -322,6 +322,9 @@ const createStyles = (theme: TableTheme) =>
     },
     input: {
       flex: 1,
+      // Lets the field shrink below its intrinsic width on the web (<input> has one), so a
+      // long placeholder can't push the search icon out or spill over the action buttons.
+      minWidth: 0,
       height: '100%',
       color: theme.text,
       fontSize: 14,
