@@ -43,6 +43,7 @@ import { getDropIndex } from './core/reorder';
 import { INVALID_EDIT, parseEditedValue } from './core/edit';
 import { aggregate } from './core/aggregate';
 import { toggleId } from './core/selection';
+import { blendColor } from './utils/color';
 
 const AnimatedGHScrollView = Animated.createAnimatedComponent(GHScrollView);
 
@@ -390,6 +391,9 @@ export function ModernTable<T extends object>({
     return map;
   }, [columnsWithOffsets, stickyTranslations, tableTheme.border]);
 
+  /** Sticky header / summary cells cover the cells scrolling underneath, so never translucent. */
+  const stickyHeaderColor = blendColor(tableTheme.headerBackground, tableTheme.background);
+
   // --- RENDERERS ---
 
   // --- FOOTER (summary row) ---
@@ -414,7 +418,7 @@ export function ModernTable<T extends object>({
     <Animated.View
       style={[
         styles.expanderCell,
-        { height: currentRowHeight, backgroundColor: tableTheme.headerBackground },
+        { height: currentRowHeight, backgroundColor: stickyHeaderColor },
         leadingTransform,
       ]}
     />
@@ -426,7 +430,7 @@ export function ModernTable<T extends object>({
         <Animated.View
           style={[
             styles.stickyCheckbox,
-            { height: currentRowHeight, backgroundColor: tableTheme.headerBackground },
+            { height: currentRowHeight, backgroundColor: stickyHeaderColor },
             leadingTransform,
           ]}
         />
@@ -447,7 +451,7 @@ export function ModernTable<T extends object>({
                 justifyContent: getAlign(col.align),
               },
               sticky,
-              sticky && { backgroundColor: tableTheme.headerBackground },
+              sticky && { backgroundColor: stickyHeaderColor },
             ]}
           >
             {typeof content === 'string' || typeof content === 'number' ? (
@@ -470,7 +474,7 @@ export function ModernTable<T extends object>({
     <Animated.View
       style={[
         styles.stickyCheckbox,
-        { height: currentRowHeight, backgroundColor: tableTheme.headerBackground },
+        { height: currentRowHeight, backgroundColor: stickyHeaderColor },
         leadingTransform,
       ]}
     >
@@ -575,7 +579,7 @@ export function ModernTable<T extends object>({
           styles.headerCellContainer,
           { width },
           stickyStyles.get(key),
-          col.isSticky && { backgroundColor: tableTheme.headerBackground },
+          col.isSticky && { backgroundColor: stickyHeaderColor },
         ]}
       >
         {headerContent}

@@ -72,8 +72,9 @@ Add `filterConfig` and the header gets a filter button that opens a dialog:
 { key: 'price', title: 'Price', filterConfig: { type: 'number-range' } },
 ```
 
-Number fields accept a comma as the decimal separator. Active filters are highlighted in the
-header, and any filter change returns to page 1.
+Number fields accept a comma as the decimal separator, and
+[thousands separators](/expo-modern-table/guides/editing/#types-are-preserved). Active filters are
+highlighted in the header, and any filter change returns to page 1.
 
 Set filters from code with `table.setColumnFilter('status', 'Active')`; clear one with
 `undefined`.

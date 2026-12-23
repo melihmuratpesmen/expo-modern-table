@@ -11,3 +11,9 @@ export function getCellValue<T>(row: T, column: Pick<Column<T>, 'key' | 'getValu
 export function readField<T>(row: T, field: ValueField<T>): unknown {
   return typeof field === 'function' ? field(row) : row[field as keyof T];
 }
+
+/** Default cell text: the value as a string, or nothing for a missing (null / undefined) value. */
+export function getCellText<T>(row: T, column: Pick<Column<T>, 'key' | 'getValue'>): string {
+  const value = getCellValue(row, column);
+  return value === null || value === undefined ? '' : String(value);
+}

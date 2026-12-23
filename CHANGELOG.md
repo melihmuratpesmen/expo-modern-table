@@ -6,6 +6,14 @@
 
 - Web: the toolbar search field can now shrink on narrow screens, so a long `searchPlaceholder`
   no longer pushes the search icon out or spills over the action buttons.
+- Sticky cells are opaque even when the row, marked-column or header color is translucent. In the
+  dark theme, content scrolling underneath showed through the sticky cells of selected rows.
+- Cells without a value (`null` / `undefined`) are empty instead of showing "null" / "undefined".
+- Number input (editable cells and range filters) understands thousands separators: `1,234.56`,
+  `1.234,56` and `1 234` used to be dropped, and `1,234` was read as 1.234 in every locale. A lone
+  comma before three digits now follows the device locale (1234 in English, 1.234 in Turkish).
+- An editable number cell gets a red border while the typed text can't be saved, instead of the
+  edit silently disappearing.
 
 ## 0.5.2
 
