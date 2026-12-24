@@ -2,10 +2,11 @@ import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 import { State } from 'react-native-gesture-handler';
-import { Text } from 'react-native';
+import { StyleProp, StyleSheet, Text, ViewStyle } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { ModernTable } from '../ModernTable';
 import { Column, TR_TRANSLATIONS } from '../types';
+import { darkTheme } from '../theme/tokens';
 
 // FlashList schedules layout updates on timers; keep them from firing outside act().
 jest.useFakeTimers();
@@ -162,6 +163,26 @@ describe('ModernTable', () => {
     fireEvent(screen.getByDisplayValue('5'), 'blur');
 
     expect(onRowChange).not.toHaveBeenCalled();
+  });
+
+  it('marks the input while the typed number cannot be saved', () => {
+    render(
+      <ModernTable
+        data={rows}
+        columns={[{ key: 'score', title: 'Score', editable: true }]}
+        onRowChange={jest.fn()}
+        theme="dark"
+      />
+    );
+    const borderColor = (text: string) =>
+      StyleSheet.flatten(screen.getByDisplayValue(text).props.style).borderColor;
+
+    fireEvent.press(screen.getByText('8'));
+    expect(borderColor('8')).toBe(darkTheme.primary);
+    fireEvent.changeText(screen.getByDisplayValue('8'), '8x');
+    expect(borderColor('8x')).toBe(darkTheme.error);
+    fireEvent.changeText(screen.getByDisplayValue('8x'), '8,5');
+    expect(borderColor('8,5')).toBe(darkTheme.primary);
   });
 
   it('does not enter edit mode without onRowChange', () => {
@@ -350,7 +371,102 @@ export function modernTableTypeChecks() {
   return [missing, ok];
 }
 
+describe('ModernTable sticky cells', () => {
+  /** Background of the closest ancestor that sets one: the cell around `text`. */
+  const cellBackground = (text: string) => {
+    let node = screen.getByText(text).parent;
+    while (node) {
+      const color = StyleSheet.flatten(node.props.style)?.backgroundColor;
+      if (color) return color;
+      node = node.parent;
+    }
+    return undefined;
+  };
+
+  // Regression: cells scrolling underneath showed through selected rows in the dark theme.
+  it('are opaque when the row or marked color is translucent', () => {
+    render(
+      <ModernTable
+        data={rows}
+        columns={[
+          { key: 'name', title: 'Name', isSticky: true },
+          { key: 'note', title: 'Note', isSticky: true, isMarked: true },
+          { key: 'score', title: 'Score' },
+        ]}
+        enableSelection
+        selectedIds={new Set([1])}
+        theme="dark"
+      />
+    );
+    expect(cellBackground('Ali')).toBe('rgba(29, 33, 77, 1)');
+    expect(cellBackground('x')).toMatch(/^rgba\(.*, 1\)$/);
+    // Cells that scroll keep the row's own color.
+    expect(cellBackground('7.15')).toBe(darkTheme.rowSelected);
+    expect(cellBackground('Ayşe')).toBe(darkTheme.rowOdd);
+  });
+
+  it('are opaque in the header when the header color is translucent', () => {
+    render(
+      <ModernTable
+        data={rows}
+        columns={[{ key: 'name', title: 'Name', isSticky: true }]}
+        themeConfig={{ background: '#000000', headerBackground: 'rgba(255, 255, 255, 0.2)' }}
+      />
+    );
+    expect(cellBackground('Name')).toBe('rgba(51, 51, 51, 1)');
+  });
+
+  it('are opaque in the checkbox and expander columns and in the footer', () => {
+    render(
+      <ModernTable
+        data={rows.slice(0, 1)}
+        columns={[
+          { key: 'name', title: 'Name', isSticky: true, footer: () => 'Total' },
+          { key: 'score', title: 'Score' },
+        ]}
+        enableSelection
+        selectedIds={new Set([1])}
+        renderExpandedRow={() => <Text>Details</Text>}
+        themeConfig={{
+          background: '#000000',
+          headerBackground: 'rgba(255, 255, 255, 0.2)',
+          rowSelected: 'rgba(255, 255, 255, 0.4)',
+        }}
+      />
+    );
+    // Sticky cells are the ones moved along with the horizontal scroll. Most of these have no text.
+    type TestNode = { type: unknown; props: { style?: StyleProp<ViewStyle> } };
+    const stickyBackgrounds = screen.UNSAFE_root.findAll(
+      (node: TestNode) => typeof node.type === 'string'
+    )
+      .map((node: TestNode) => StyleSheet.flatten(node.props.style))
+      .filter((style?: ViewStyle) => style?.transform)
+      .map((style: ViewStyle) => style.backgroundColor);
+
+    // Checkbox, expander and "Name" cell of each row.
+    const header = Array(3).fill('rgba(51, 51, 51, 1)');
+    const body = Array(3).fill('rgba(102, 102, 102, 1)');
+    expect(stickyBackgrounds.sort()).toEqual([...header, ...body, ...header].sort());
+  });
+});
+
 describe('ModernTable column options', () => {
+  it('leaves cells without a value empty', () => {
+    render(
+      <ModernTable<{ id: number; name: string | null; city?: string; score: number }>
+        data={[{ id: 1, name: null, score: 0 }]}
+        columns={[
+          { key: 'name', title: 'Name' },
+          { key: 'city', title: 'City' },
+          { key: 'score', title: 'Score' },
+        ]}
+      />
+    );
+    expect(screen.queryByText('null')).toBeNull();
+    expect(screen.queryByText('undefined')).toBeNull();
+    expect(screen.getByText('0')).toBeTruthy();
+  });
+
   it('renders getValue as cell text and a custom header', () => {
     render(
       <ModernTable

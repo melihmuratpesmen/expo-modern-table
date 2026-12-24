@@ -1,4 +1,4 @@
-import React, { memo, ReactNode } from 'react';
+import React, { memo, ReactNode, useState } from 'react';
 import {
   Animated,
   StyleProp,
@@ -24,7 +24,9 @@ import {
   markedCellColor,
 } from './layout';
 import { SIGNED_DECIMAL_KEYBOARD } from './utils/keyboard';
-import { getCellValue } from './core/values';
+import { INVALID_EDIT, parseEditedValue } from './core/edit';
+import { getCellText } from './core/values';
+import { blendColor } from './utils/color';
 
 /**
  * Everything a row needs that is shared by all rows. ModernTable memoizes it, so rows only
@@ -86,12 +88,15 @@ function TableBodyRowImpl<T extends object>({
     : index % 2 === 0
       ? theme.rowEven
       : theme.rowOdd;
+  // Other cells scroll underneath the sticky ones, so a translucent row color (the dark theme's
+  // `rowSelected`) has to be made opaque there.
+  const stickyBgColor = blendColor(rowBgColor, theme.background);
 
   const renderLeadingCell = (dragGesture?: GestureType) => (
     <Animated.View
       style={[
         styles.stickyCheckbox,
-        { height: rowHeight, backgroundColor: rowBgColor },
+        { height: rowHeight, backgroundColor: stickyBgColor },
         ctx.leadingTransform,
       ]}
     >
@@ -137,7 +142,7 @@ function TableBodyRowImpl<T extends object>({
           <Animated.View
             style={[
               styles.expanderCell,
-              { height: rowHeight, backgroundColor: rowBgColor },
+              { height: rowHeight, backgroundColor: stickyBgColor },
               ctx.leadingTransform,
             ]}
           >
@@ -168,23 +173,23 @@ function TableBodyRowImpl<T extends object>({
                   height: rowHeight,
                 },
                 stickyStyle,
-                stickyStyle && { backgroundColor: rowBgColor },
+                stickyStyle && { backgroundColor: stickyBgColor },
                 (col.isMarked || col.markedColor) && {
-                  backgroundColor: markedCellColor(col, theme),
+                  backgroundColor: stickyStyle
+                    ? blendColor(markedCellColor(col, theme), stickyBgColor)
+                    : markedCellColor(col, theme),
                 },
                 col.style,
               ]}
             >
               {isEditing ? (
-                <TextInput
-                  style={styles.editInput}
-                  defaultValue={editing.initialText}
+                <EditInput
+                  initialText={editing.initialText}
+                  originalValue={rawValue}
                   onChangeText={ctx.onEditTextChange}
-                  onBlur={() => ctx.onCommitEdit(item, key)}
-                  keyboardType={typeof rawValue === 'number' ? SIGNED_DECIMAL_KEYBOARD : 'default'}
-                  selectTextOnFocus
-                  autoFocus
-                  placeholderTextColor={theme.textSecondary}
+                  onCommit={() => ctx.onCommitEdit(item, key)}
+                  theme={theme}
+                  styles={styles}
                 />
               ) : (
                 <TouchableOpacity
@@ -203,7 +208,7 @@ function TableBodyRowImpl<T extends object>({
                       ]}
                       numberOfLines={1}
                     >
-                      {String(getCellValue(item, col))}
+                      {getCellText(item, col)}
                     </Text>
                   )}
                 </TouchableOpacity>
@@ -243,6 +248,40 @@ function TableBodyRowImpl<T extends object>({
   }
 
   return renderContent();
+}
+
+/** Turns its border red while the text can't be saved, since such an edit is dropped on blur. */
+function EditInput({
+  initialText,
+  originalValue,
+  onChangeText,
+  onCommit,
+  theme,
+  styles,
+}: {
+  initialText: string;
+  originalValue: unknown;
+  onChangeText: (text: string) => void;
+  onCommit: () => void;
+  theme: TableTheme;
+  styles: TableStyles;
+}) {
+  const [isInvalid, setIsInvalid] = useState(false);
+  return (
+    <TextInput
+      style={[styles.editInput, isInvalid && { borderColor: theme.error }]}
+      defaultValue={initialText}
+      onChangeText={text => {
+        onChangeText(text);
+        setIsInvalid(parseEditedValue(text, originalValue) === INVALID_EDIT);
+      }}
+      onBlur={onCommit}
+      keyboardType={typeof originalValue === 'number' ? SIGNED_DECIMAL_KEYBOARD : 'default'}
+      selectTextOnFocus
+      autoFocus
+      placeholderTextColor={theme.textSecondary}
+    />
+  );
 }
 
 function ExpandButton({
