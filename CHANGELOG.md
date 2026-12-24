@@ -12,8 +12,8 @@
 - Number input (editable cells and range filters) understands thousands separators: `1,234.56`,
   `1.234,56` and `1 234` used to be dropped, and `1,234` was read as 1.234 in every locale. A lone
   comma before three digits now follows the device locale (1234 in English, 1.234 in Turkish).
-- An editable number cell gets a red border while the typed text can't be saved, instead of the
-  edit silently disappearing.
+- An editable number cell gets a red border while the typed text isn't a valid number, to show that
+  leaving the cell will keep the old value.
 
 ## 0.5.2
 

@@ -2,7 +2,7 @@ import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 import { State } from 'react-native-gesture-handler';
-import { StyleSheet, Text } from 'react-native';
+import { StyleProp, StyleSheet, Text, ViewStyle } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { ModernTable } from '../ModernTable';
 import { Column, TR_TRANSLATIONS } from '../types';
@@ -414,6 +414,39 @@ describe('ModernTable sticky cells', () => {
       />
     );
     expect(cellBackground('Name')).toBe('rgba(51, 51, 51, 1)');
+  });
+
+  it('are opaque in the checkbox and expander columns and in the footer', () => {
+    render(
+      <ModernTable
+        data={rows.slice(0, 1)}
+        columns={[
+          { key: 'name', title: 'Name', isSticky: true, footer: () => 'Total' },
+          { key: 'score', title: 'Score' },
+        ]}
+        enableSelection
+        selectedIds={new Set([1])}
+        renderExpandedRow={() => <Text>Details</Text>}
+        themeConfig={{
+          background: '#000000',
+          headerBackground: 'rgba(255, 255, 255, 0.2)',
+          rowSelected: 'rgba(255, 255, 255, 0.4)',
+        }}
+      />
+    );
+    // Sticky cells are the ones moved along with the horizontal scroll. Most of these have no text.
+    type TestNode = { type: unknown; props: { style?: StyleProp<ViewStyle> } };
+    const stickyBackgrounds = screen.UNSAFE_root.findAll(
+      (node: TestNode) => typeof node.type === 'string'
+    )
+      .map((node: TestNode) => StyleSheet.flatten(node.props.style))
+      .filter((style?: ViewStyle) => style?.transform)
+      .map((style: ViewStyle) => style.backgroundColor);
+
+    // Checkbox, expander and "Name" cell of each row.
+    const header = Array(3).fill('rgba(51, 51, 51, 1)');
+    const body = Array(3).fill('rgba(102, 102, 102, 1)');
+    expect(stickyBackgrounds.sort()).toEqual([...header, ...body, ...header].sort());
   });
 });
 

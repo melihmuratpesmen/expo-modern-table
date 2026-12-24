@@ -41,9 +41,9 @@ If the original value is a number, the input uses a decimal keyboard and the tex
 to a number. A comma works as the decimal separator (`12,5` → `12.5`), and thousands separators
 are understood (`1,234.56`, `1.234,56` and `1 234,56` → `1234.56`).
 
-A single separator before exactly three digits is ambiguous. A dot is always a decimal point
+A single dot or comma before exactly three digits is ambiguous. A dot is always a decimal point
 (`1.234` → `1.234`); a comma follows the device locale (`1,234` → `1234` in English, `1.234` in
-Turkish or German).
+Turkish or German). A space or an apostrophe always separates thousands (`1 234` → `1234`).
 
 While the text isn't a valid number the input has a red border, and leaving it keeps the old
 value. Everything else is saved as a string.
